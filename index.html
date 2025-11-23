@@ -129,22 +129,135 @@
             <div class="piis-system">
                 <h3>PIIS Trinity System</h3>
                 <p class="subtitle">Die Vision ist ein ganzheitliches System für prozessintelligente Verbesserung:</p>
+
+                <!-- Interactive PIIS Flow -->
+                <div class="piis-interactive">
+                    <div class="piis-flow-container">
+                        <div class="flow-arrow flow-arrow-1"></div>
+                        <div class="flow-arrow flow-arrow-2"></div>
+                    </div>
+                </div>
+
                 <div class="trinity-grid">
-                    <div class="trinity-card">
+                    <div class="trinity-card trinity-clickable" data-step="1">
                         <div class="trinity-number">1</div>
                         <h4>Discovery</h4>
                         <p>Prozesse verstehen (Process Mining, Event Logs)</p>
+                        <div class="trinity-expand">
+                            <p>Klicken für Demo →</p>
+                        </div>
                     </div>
-                    <div class="trinity-card">
+                    <div class="trinity-card trinity-clickable" data-step="2">
                         <div class="trinity-number">2</div>
                         <h4>Intelligence</h4>
                         <p>Muster erkennen & analysieren (AI-gestützte Insights)</p>
+                        <div class="trinity-expand">
+                            <p>Klicken für Demo →</p>
+                        </div>
                     </div>
-                    <div class="trinity-card">
+                    <div class="trinity-card trinity-clickable" data-step="3">
                         <div class="trinity-number">3</div>
                         <h4>Adaptation</h4>
                         <p>Selbstständig verbessern (Multi-Agent Systems)</p>
+                        <div class="trinity-expand">
+                            <p>Klicken für Demo →</p>
+                        </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Process Mining Simulation -->
+            <div class="simulation-container" id="processMiningSimulation" style="display: none;">
+                <div class="simulation-header">
+                    <h3>Process Mining Simulation</h3>
+                    <button class="close-simulation">✕</button>
+                </div>
+                <div class="simulation-content">
+                    <div class="simulation-grid">
+                        <div class="event-log-panel">
+                            <h4>Event Log</h4>
+                            <div class="event-log" id="eventLog"></div>
+                            <button class="btn btn-primary" id="startProcessMining">Prozess analysieren</button>
+                        </div>
+                        <div class="process-model-panel">
+                            <h4>Prozessmodell</h4>
+                            <canvas id="processCanvas" width="400" height="300"></canvas>
+                            <div class="process-insights" id="processInsights"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-Agent Simulation -->
+            <div class="simulation-container" id="multiAgentSimulation" style="display: none;">
+                <div class="simulation-header">
+                    <h3>Multi-Agent System: NextBestProcess</h3>
+                    <button class="close-simulation">✕</button>
+                </div>
+                <div class="simulation-content">
+                    <div class="agent-world">
+                        <div class="process-flow" id="processFlow">
+                            <div class="process-step" data-step="1">
+                                <span class="step-name">Bestellung</span>
+                                <span class="step-time">5min</span>
+                            </div>
+                            <div class="process-step" data-step="2">
+                                <span class="step-name">Prüfung</span>
+                                <span class="step-time">10min</span>
+                            </div>
+                            <div class="process-step" data-step="3">
+                                <span class="step-name">Versand</span>
+                                <span class="step-time">8min</span>
+                            </div>
+                        </div>
+                        <div class="agents-container" id="agentsContainer"></div>
+                        <div class="optimization-panel">
+                            <h4>Optimierungsvorschläge</h4>
+                            <div id="optimizationLog"></div>
+                            <button class="btn btn-primary" id="startOptimization">Optimierung starten</button>
+                        </div>
+                    </div>
+                    <div class="metrics-panel">
+                        <div class="metric">
+                            <span class="metric-label">Durchlaufzeit:</span>
+                            <span class="metric-value" id="totalTime">23 min</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Effizienz:</span>
+                            <span class="metric-value" id="efficiency">65%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIIS Flow Simulation -->
+            <div class="simulation-container" id="piisFlowSimulation" style="display: none;">
+                <div class="simulation-header">
+                    <h3>PIIS Trinity: Datenfluss Visualisierung</h3>
+                    <button class="close-simulation">✕</button>
+                </div>
+                <div class="simulation-content">
+                    <div class="piis-flow-visual">
+                        <div class="flow-stage" id="stage1">
+                            <h4>1. Discovery</h4>
+                            <div class="data-flow-indicator"></div>
+                            <p>Event Logs werden gesammelt...</p>
+                        </div>
+                        <div class="flow-connector">→</div>
+                        <div class="flow-stage" id="stage2">
+                            <h4>2. Intelligence</h4>
+                            <div class="data-flow-indicator"></div>
+                            <p>AI analysiert Muster...</p>
+                        </div>
+                        <div class="flow-connector">→</div>
+                        <div class="flow-stage" id="stage3">
+                            <h4>3. Adaptation</h4>
+                            <div class="data-flow-indicator"></div>
+                            <p>Prozess wird optimiert...</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="startPIISFlow">Datenfluss starten</button>
+                    <div class="flow-description" id="flowDescription"></div>
                 </div>
             </div>
 

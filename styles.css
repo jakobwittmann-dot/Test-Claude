@@ -959,6 +959,348 @@ body {
 }
 
 /* ==========================================
+   Simulations Styles
+   ========================================== */
+.trinity-clickable {
+    cursor: pointer;
+    position: relative;
+}
+
+.trinity-expand {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.trinity-clickable:hover .trinity-expand {
+    opacity: 1;
+}
+
+.trinity-clickable:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.simulation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 10000;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.simulation-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.simulation-header h3 {
+    font-size: 2rem;
+    color: white;
+}
+
+.close-simulation {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-simulation:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.simulation-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--bg-white);
+    border-radius: 15px;
+    padding: 3rem;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Process Mining Simulation */
+.simulation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.event-log-panel,
+.process-model-panel {
+    background: var(--bg-light);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.event-log-panel h4,
+.process-model-panel h4 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.event-log {
+    background: white;
+    padding: 1rem;
+    border-radius: 5px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.event-item {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    animation: slideIn 0.3s ease;
+}
+
+.event-item:last-child {
+    border-bottom: none;
+}
+
+#processCanvas {
+    background: white;
+    border-radius: 5px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.process-insights {
+    background: white;
+    padding: 1rem;
+    border-radius: 5px;
+    min-height: 100px;
+}
+
+.insight-item {
+    padding: 0.75rem;
+    background: var(--bg-light);
+    border-left: 4px solid var(--secondary-color);
+    margin-bottom: 0.5rem;
+    border-radius: 3px;
+    animation: fadeInUp 0.5s ease;
+}
+
+/* Multi-Agent Simulation */
+.agent-world {
+    margin-bottom: 2rem;
+}
+
+.process-flow {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.process-step {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 150px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.process-step:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.step-name {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.step-time {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.agents-container {
+    min-height: 150px;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.agent {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.agent.analyzing {
+    animation: pulse 1s infinite;
+}
+
+.optimization-panel {
+    background: var(--bg-light);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.optimization-panel h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+#optimizationLog {
+    background: white;
+    padding: 1rem;
+    border-radius: 5px;
+    min-height: 150px;
+    margin-bottom: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.optimization-item {
+    padding: 0.75rem;
+    background: var(--bg-light);
+    border-left: 4px solid var(--secondary-color);
+    margin-bottom: 0.5rem;
+    border-radius: 3px;
+    animation: slideInRight 0.5s ease;
+}
+
+.metrics-panel {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.metric {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 200px;
+}
+
+.metric-label {
+    display: block;
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
+}
+
+.metric-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* PIIS Flow Simulation */
+.piis-flow-visual {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 2rem 0;
+}
+
+.flow-stage {
+    flex: 1;
+    background: var(--bg-light);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+}
+
+.flow-stage h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.flow-stage.active {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: white;
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.flow-stage.active h4,
+.flow-stage.active p {
+    color: white;
+}
+
+.data-flow-indicator {
+    width: 60px;
+    height: 60px;
+    margin: 1rem auto;
+    border-radius: 50%;
+    background: var(--bg-white);
+    position: relative;
+}
+
+.flow-stage.active .data-flow-indicator {
+    animation: rotate 2s linear infinite;
+    background: rgba(255, 255, 255, 0.3);
+    border: 4px solid white;
+}
+
+.flow-connector {
+    font-size: 3rem;
+    color: var(--text-secondary);
+    padding: 0 1rem;
+}
+
+.flow-description {
+    background: var(--bg-light);
+    padding: 2rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+    min-height: 100px;
+}
+
+.flow-description-item {
+    padding: 1rem;
+    background: white;
+    border-left: 4px solid var(--secondary-color);
+    margin-bottom: 1rem;
+    border-radius: 3px;
+    animation: fadeInUp 0.5s ease;
+}
+
+/* ==========================================
    Animations
    ========================================== */
 @keyframes fadeInUp {
@@ -981,6 +1323,48 @@ body {
     }
     60% {
         transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 6px 12px rgba(37, 99, 235, 0.4);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
     }
 }
 
@@ -1056,6 +1440,36 @@ body {
 
     .nav-container {
         padding: 1rem;
+    }
+
+    /* Simulation responsive styles */
+    .simulation-container {
+        padding: 1rem;
+    }
+
+    .simulation-content {
+        padding: 1.5rem;
+    }
+
+    .simulation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-flow {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .piis-flow-visual {
+        flex-direction: column;
+    }
+
+    .flow-connector {
+        transform: rotate(90deg);
+    }
+
+    .metrics-panel {
+        flex-direction: column;
     }
 }
 
