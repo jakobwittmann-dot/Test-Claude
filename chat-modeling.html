@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat & Prozessmodellierung - Jakob Wittmann</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chat-modeling.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">JW</div>
+            <ul class="nav-menu">
+                <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">Über mich</a></li>
+                <li><a href="index.html#research" class="nav-link">Forschung</a></li>
+                <li><a href="index.html#industry" class="nav-link">Industrie</a></li>
+                <li><a href="index.html#teaching" class="nav-link">Lehre</a></li>
+                <li><a href="index.html#publications" class="nav-link">Publikationen</a></li>
+                <li><a href="index.html#blog" class="nav-link">Blog</a></li>
+                <li><a href="chat-modeling.html" class="nav-link active">Chat & Modellierung</a></li>
+                <li><a href="index.html#contact" class="nav-link">Kontakt</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="page-header">
+            <h1>Prozess-Chat & Modellierung</h1>
+            <p class="subtitle">Interaktive Prozessanalyse und -modellierung</p>
+        </div>
+
+        <div class="split-container">
+            <!-- Chat Section (Left) -->
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h2>💬 Prozess-Chat</h2>
+                    <button id="clearChat" class="btn-icon" title="Chat leeren">🗑️</button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <strong>KI-Assistent:</strong>
+                            <p>Hallo! Ich bin dein Prozess-Assistent. Ich kann dir bei der Modellierung und Analyse von Geschäftsprozessen helfen. Stell mir eine Frage oder beschreibe einen Prozess!</p>
+                        </div>
+                        <div class="message-time">Jetzt</div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <textarea
+                        id="chatInput"
+                        class="chat-input"
+                        placeholder="Frage zum Prozess eingeben..."
+                        rows="3"
+                    ></textarea>
+                    <button id="sendMessage" class="btn btn-primary">Senden</button>
+                </div>
+            </div>
+
+            <!-- Modeling Section (Right) -->
+            <div class="modeling-section">
+                <div class="modeling-header">
+                    <h2>🔄 Prozessmodellierung</h2>
+                    <div class="toolbar">
+                        <button id="clearCanvas" class="btn-icon" title="Canvas leeren">🗑️</button>
+                        <button id="exportProcess" class="btn-icon" title="Als JSON exportieren">💾</button>
+                        <button id="zoomIn" class="btn-icon" title="Vergrößern">🔍+</button>
+                        <button id="zoomOut" class="btn-icon" title="Verkleinern">🔍-</button>
+                    </div>
+                </div>
+
+                <div class="element-palette">
+                    <div class="palette-title">Elemente:</div>
+                    <button class="element-btn" data-type="start">Start</button>
+                    <button class="element-btn" data-type="task">Aufgabe</button>
+                    <button class="element-btn" data-type="decision">Entscheidung</button>
+                    <button class="element-btn" data-type="end">Ende</button>
+                    <button class="element-btn" data-type="connection">Verbindung</button>
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="processCanvas" width="800" height="600"></canvas>
+                </div>
+
+                <div class="modeling-info">
+                    <p><strong>Anleitung:</strong> Wähle ein Element aus der Palette und klicke auf den Canvas, um es zu platzieren. Für Verbindungen wähle "Verbindung" und klicke nacheinander auf zwei Elemente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Jakob Wittmann. Alle Rechte vorbehalten.</p>
+            <p>Doctoral Researcher | Universität Bayreuth</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="chat-modeling.js"></script>
+</body>
+</html>
